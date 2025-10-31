@@ -230,4 +230,5 @@ func _on_mob_spawner_timeout() -> void:
 		mob.position.x = randi_range(50, 1950)
 		mob.position.y = randi_range(50, 1950)
 		add_child(mob)
+	# Some git testing comment
 	$MobSpawner.start()

@@ -213,13 +213,6 @@ func _on_break_timer_timeout() -> void:
 		Player.fall()
 	else:
 		$Floor2.remove_tile(Player.global_position, Player.break_delay)
-		##var adjacent_cells = $Floor2.get_adjacent_cells(Player.global_position)
-		##var void_cells = 0
-		##for cell in adjacent_cells:
-		##	if cell == Vector2i(0, 2):
-		##		void_cells += 1
-	##if void_cells >= 3:
-		##	Player.fall()
 
 
 func _on_hidden() -> void:

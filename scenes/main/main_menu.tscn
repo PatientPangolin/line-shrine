@@ -1,0 +1,297 @@
+[gd_scene load_steps=13 format=3 uid="uid://dsa6bo8b5o81g"]
+
+[ext_resource type="Script" uid="uid://sqy87qwyasp0" path="res://scenes/main/main_menu.gd" id="1_jcgs0"]
+[ext_resource type="Texture2D" uid="uid://1pmbqyjdixaw" path="res://assets/shrines/shrine_basic_hostile.png" id="2_s2sug"]
+[ext_resource type="Texture2D" uid="uid://0312fglejx21" path="res://assets/light.jpg" id="2_ydcub"]
+[ext_resource type="FontFile" uid="uid://dux3yf0btkitn" path="res://assets/pixel-emulator-font/PixelEmulator-xq08.ttf" id="3_mtxyx"]
+[ext_resource type="Texture2D" uid="uid://dcykvh6vmm0a2" path="res://assets/shrines/shrine_basic.png" id="3_ygj4d"]
+[ext_resource type="Texture2D" uid="uid://iiimvgpucgcf" path="res://assets/shrines/shrine_stomper.png" id="4_s2sug"]
+[ext_resource type="Theme" uid="uid://ckacftjg5mkx7" path="res://assets/themes/menu_button.tres" id="4_sqapo"]
+[ext_resource type="Texture2D" uid="uid://dla6y8uqxaq5d" path="res://assets/shrines/shrine_shop.png" id="5_ygj4d"]
+[ext_resource type="FontFile" uid="uid://c26adljwxdhnx" path="res://assets/public_pixel/PublicPixel.otf" id="6_etiqb"]
+[ext_resource type="Texture2D" uid="uid://brwcn1ikncwiw" path="res://assets/iconsetc/itchio-logo-textless-white.png" id="7_dsa1i"]
+[ext_resource type="FontFile" uid="uid://b3m0mx8j6no8e" path="res://assets/public_pixel/PublicPixel.ttf" id="8_b2o7k"]
+
+[sub_resource type="Theme" id="Theme_6h3wr"]
+Label/colors/font_color = Color(0.921569, 0.74902, 0, 1)
+Label/font_sizes/font_size = 60
+Label/fonts/font = ExtResource("6_etiqb")
+RichTextLabel/colors/default_color = Color(0.741176, 0.607843, 0, 1)
+RichTextLabel/colors/font_outline_color = Color(0, 0, 0, 1)
+RichTextLabel/constants/outline_size = 10
+RichTextLabel/font_sizes/normal_font_size = 60
+RichTextLabel/fonts/normal_font = ExtResource("8_b2o7k")
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jcgs0")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -852.0
+offset_top = -840.0
+offset_right = 757.0
+offset_bottom = 993.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0313726, 0.0313726, 0.0313726, 1)
+
+[node name="BGItem" type="TextureRect" parent="."]
+self_modulate = Color(0.23211989, 0.23211983, 0.23211983, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.07204861
+anchor_top = -0.040123455
+anchor_right = -0.07204861
+anchor_bottom = -0.040123455
+offset_left = 131.0
+offset_top = 141.0
+offset_right = 281.0
+offset_bottom = 341.0
+rotation = -0.32998657
+texture = ExtResource("3_ygj4d")
+metadata/_edit_use_anchors_ = true
+
+[node name="BGItem2" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5055309
+anchor_top = 0.26089242
+anchor_right = 0.5055309
+anchor_bottom = 0.26089242
+offset_left = 131.0
+offset_top = 141.0
+offset_right = 281.0
+offset_bottom = 341.0
+rotation = 0.5816378
+texture = ExtResource("2_s2sug")
+metadata/_edit_use_anchors_ = true
+
+[node name="BGItem3" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.75
+anchor_top = -0.13425924
+anchor_right = 0.75
+anchor_bottom = -0.13425924
+offset_left = 131.0
+offset_top = 141.0
+offset_right = 281.0
+offset_bottom = 341.0
+rotation = 0.6400743
+texture = ExtResource("4_s2sug")
+metadata/_edit_use_anchors_ = true
+
+[node name="BGItem6" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.75
+anchor_top = -0.13425924
+anchor_right = 0.75
+anchor_bottom = -0.13425924
+offset_left = 131.0
+offset_top = 141.0
+offset_right = 281.0
+offset_bottom = 341.0
+rotation = 0.6400743
+texture = ExtResource("4_s2sug")
+metadata/_edit_use_anchors_ = true
+
+[node name="BGItem4" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.28621042
+anchor_top = 0.2144329
+anchor_right = 0.28621042
+anchor_bottom = 0.2144329
+offset_right = 150.0
+offset_bottom = 200.0
+rotation = -0.30807975
+scale = Vector2(0.5710682, 0.5698056)
+texture = ExtResource("2_s2sug")
+metadata/_edit_use_anchors_ = true
+
+[node name="BGItem5" type="TextureRect" parent="."]
+self_modulate = Color(0.49027562, 0.49027568, 0.49027562, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.009548612
+anchor_top = 0.41666672
+anchor_right = 0.14898998
+anchor_bottom = 0.74719447
+offset_right = 150.0
+offset_bottom = 200.0
+rotation = -0.09185544
+scale = Vector2(0.5710682, 0.5698056)
+texture = ExtResource("5_ygj4d")
+metadata/_edit_use_anchors_ = true
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(605, 343)
+scale = Vector2(5.38333, 3.05444)
+energy = 1.2
+range_layer_max = 1
+texture = ExtResource("2_ydcub")
+texture_scale = 2.0
+
+[node name="Player" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -83.0
+offset_top = -186.0
+offset_right = 130.0
+offset_bottom = 26.0029
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+color = Color(0.996078, 0.85098, 0, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="Player"]
+position = Vector2(115.625, 426.875)
+scale = Vector2(1.45556, 1.58889)
+color = Color(0.635294, 0.537255, 0, 1)
+texture = ExtResource("2_ydcub")
+texture_scale = 1.5
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.690196, 0.690196, 0.690196, 1)
+
+[node name="Play" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -149.5
+offset_top = 0.5
+offset_right = 149.5
+offset_bottom = 101.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_sqapo")
+text = "BUTTON_PLAY"
+
+[node name="Options" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -149.5
+offset_top = 109.5
+offset_right = 149.5
+offset_bottom = 210.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_sqapo")
+text = "BUTTON_OPTIONS"
+
+[node name="Tutorial" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -106.0
+offset_right = 150.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("4_sqapo")
+theme_override_fonts/font = ExtResource("3_mtxyx")
+text = "BUTTON_TUTORIAL"
+
+[node name="Title" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -449.0
+offset_top = 39.0
+offset_right = 601.0
+offset_bottom = 112.0
+grow_horizontal = 2
+theme = SubResource("Theme_6h3wr")
+text = "LINE OF SHRINES"
+
+[node name="PointLight2D" type="PointLight2D" parent="Title"]
+position = Vector2(441, 64)
+scale = Vector2(6.01778, 1)
+color = Color(0.843137, 0.509804, 0.0196078, 1)
+energy = 2.0
+texture = ExtResource("2_ydcub")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 621.0
+offset_right = 94.0
+offset_bottom = 647.0
+text = "v. Alpha 1.2"
+
+[node name="LinkButton" type="LinkButton" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.051215276
+anchor_right = 0.0017361111
+offset_left = 932.0
+offset_top = 538.0
+offset_right = 1147.0
+offset_bottom = 578.0
+text = "LINK_FOLLOW"
+uri = "https://pionprojects.itch.io/"
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="LinkButton"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.11956522
+anchor_right = 0.11956522
+offset_left = 64.0
+offset_top = 27.0
+offset_right = 1264.0
+offset_bottom = 1107.0
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("7_dsa1i")
+expand_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Language" type="OptionButton" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.1675347
+anchor_top = 0.66049385
+anchor_right = 1.1675347
+anchor_bottom = 0.66049385
+offset_left = -482.0
+offset_top = -104.0
+offset_right = -221.0
+offset_bottom = -74.0
+selected = 0
+item_count = 2
+popup/item_0/text = "English"
+popup/item_0/id = 0
+popup/item_1/text = "Deutsch"
+popup/item_1/id = 1
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Tutorial" to="." method="_on_tutorial_pressed"]
+[connection signal="item_selected" from="Language" to="." method="_on_language_item_selected"]

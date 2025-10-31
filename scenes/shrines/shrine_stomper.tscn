@@ -1,0 +1,337 @@
+[gd_scene load_steps=22 format=3 uid="uid://c4us6pbl72awk"]
+
+[ext_resource type="Texture2D" uid="uid://iiimvgpucgcf" path="res://assets/shrines/shrine_stomper.png" id="1_aguhr"]
+[ext_resource type="Script" uid="uid://f8m7s417wetc" path="res://scenes/shrines/shrine_stomper.gd" id="1_g0osl"]
+[ext_resource type="Texture2D" uid="uid://1ij7jc5phmwh" path="res://assets/shrines/shrine_stomper_top.png" id="2_nu3qu"]
+[ext_resource type="Texture2D" uid="uid://ctvyv1himqbgo" path="res://assets/shrines/stomp_effect.png" id="4_6mg2m"]
+[ext_resource type="PackedScene" uid="uid://mhbxbf64oayq" path="res://scenes/effects/spawn.tscn" id="5_nqllu"]
+[ext_resource type="Texture2D" uid="uid://cl6lcyi1540hn" path="res://assets/shrines/animations/stomp_animation1.png" id="6_iy1l2"]
+[ext_resource type="Texture2D" uid="uid://bp5ea6g0m120x" path="res://assets/shrines/animations/stomp_animation2.png" id="7_phy02"]
+[ext_resource type="Texture2D" uid="uid://cwlo8rb2vg233" path="res://assets/shrines/animations/stomp_animation3.png" id="8_7gj7j"]
+[ext_resource type="Texture2D" uid="uid://dwy7oggp64ls" path="res://assets/shrines/animations/stomp_animation4.png" id="9_7oo6m"]
+[ext_resource type="Texture2D" uid="uid://du0ulgtbu6676" path="res://assets/shrines/animations/stomp_animation5.png" id="10_jpjwb"]
+[ext_resource type="Texture2D" uid="uid://bjgogsjtcaesq" path="res://assets/shrines/animations/stomp_animation6.png" id="11_mnqs5"]
+[ext_resource type="Texture2D" uid="uid://c2aj5uh10stsj" path="res://assets/shrines/animations/stomp_animation7.png" id="12_eddx4"]
+[ext_resource type="Texture2D" uid="uid://mfdo50xxmnaa" path="res://assets/shrines/animations/stomp_animation8.png" id="13_2g45b"]
+[ext_resource type="Texture2D" uid="uid://6oqiykyy6vo2" path="res://assets/shrines/animations/stomp_animation9.png" id="14_mqt6p"]
+[ext_resource type="Texture2D" uid="uid://b2wgfv2u3ce3l" path="res://assets/shrines/animations/stomp_animation10.png" id="15_gvdvn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t10i7"]
+size = Vector2(32, 48)
+
+[sub_resource type="Animation" id="Animation_kjeu1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Top:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Top:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -15)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Stomp:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Stomp:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.1, 0.1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Stomp:self_modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Stomp/StompArea/CollisionShape2D:disabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath(".:spread_finished")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_fhnhl"]
+resource_name = "spawn"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.378736, 0.282743, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_xexnp"]
+resource_name = "stomp"
+length = 6.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Top:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [1, 0, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Top:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 0.5, 0.8, 6),
+"transitions": PackedFloat32Array(1, 2.07053, 1, 1),
+"update": 0,
+"values": [Vector2(0, -15), Vector2(0, -9), Vector2(0, -1), Vector2(0, -15)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Stomp:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Stomp:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.8, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.1, 0.1), Vector2(30, 30)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Stomp:self_modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(3, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Stomp/StompArea/CollisionShape2D:disabled")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".:spread_finished")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 3, 6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nfd8k"]
+_data = {
+&"RESET": SubResource("Animation_kjeu1"),
+&"spawn": SubResource("Animation_fhnhl"),
+&"stomp": SubResource("Animation_xexnp")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_21k5n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_iy1l2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_phy02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_7gj7j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_7oo6m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_jpjwb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_mnqs5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_eddx4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_2g45b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_mqt6p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_gvdvn")
+}],
+"loop": true,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="ShrineStomper" type="Area2D"]
+z_index = -1
+position = Vector2(0, 10)
+scale = Vector2(2, 2)
+script = ExtResource("1_g0osl")
+spread_finished = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_t10i7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("1_aguhr")
+
+[node name="Top" type="Sprite2D" parent="."]
+position = Vector2(0, -15)
+scale = Vector2(2, 2)
+texture = ExtResource("2_nu3qu")
+hframes = 2
+frame = 1
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_nfd8k")
+}
+
+[node name="Stomp" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -2)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("4_6mg2m")
+
+[node name="StompArea" type="Area2D" parent="Stomp"]
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Stomp/StompArea"]
+position = Vector2(-2.5, -32.5)
+polygon = PackedVector2Array(2.5, 22.5, -7.5, 32.5, 2.5, 42.5, 12.5, 32.5)
+disabled = true
+
+[node name="Spawn" parent="." instance=ExtResource("5_nqllu")]
+position = Vector2(0, 20.5)
+
+[node name="StompImpact" type="AnimatedSprite2D" parent="."]
+self_modulate = Color(0.392157, 0.0862745, 0, 0.623529)
+z_index = -1
+position = Vector2(0.5, 3.5)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_21k5n")
+
+[node name="ShardValue" type="Label" parent="."]
+visible = false
+offset_left = -16.0
+offset_top = 24.0
+offset_right = 18.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.59380704, 0.59380704, 0.59380686, 1)
+text = "20"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

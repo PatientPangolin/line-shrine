@@ -1,0 +1,339 @@
+[gd_scene load_steps=13 format=3 uid="uid://usjrhyprv8e3"]
+
+[ext_resource type="Script" uid="uid://c52oqyqcmiwnd" path="res://scenes/main/scripts/shop.gd" id="1_d6ul6"]
+[ext_resource type="Texture2D" uid="uid://dv6oswqy0i7yt" path="res://assets/ui/speed_plus.png" id="2_2kp0l"]
+[ext_resource type="Texture2D" uid="uid://d1b6djqvg8djr" path="res://assets/ancient_shard.png" id="2_wypqc"]
+[ext_resource type="Theme" uid="uid://ckacftjg5mkx7" path="res://assets/themes/menu_button.tres" id="3_3wnnb"]
+[ext_resource type="Texture2D" uid="uid://0312fglejx21" path="res://assets/light.jpg" id="5_q1cke"]
+[ext_resource type="Texture2D" uid="uid://cu3kdarqeyy7f" path="res://assets/environment.png" id="6_3wnnb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3wnnb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yt5dg"]
+
+[sub_resource type="Animation" id="Animation_pukvb"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_0tnnc"]
+resource_name = "heal"
+
+[sub_resource type="Animation" id="Animation_1abo3"]
+resource_name = "speed_plus"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v75u5"]
+_data = {
+&"RESET": SubResource("Animation_pukvb"),
+&"heal": SubResource("Animation_0tnnc"),
+&"speed_plus": SubResource("Animation_1abo3")
+}
+
+[node name="Shop" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_d6ul6")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Background" type="ColorRect" parent="CanvasLayer"]
+visible = false
+z_index = -1
+custom_minimum_size = Vector2(1100, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -559.0
+offset_top = -165.5
+offset_right = 541.0
+offset_bottom = 165.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.129412, 0.129412, 0.129412, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="PointLight2D" type="PointLight2D" parent="CanvasLayer"]
+visible = false
+position = Vector2(589.5, 334.87524)
+scale = Vector2(7.5688896, 3.2722201)
+energy = 2.0
+blend_mode = 2
+range_layer_max = 1
+texture = ExtResource("5_q1cke")
+
+[node name="PlusSpeed" type="Button" parent="CanvasLayer"]
+custom_minimum_size = Vector2(350, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -208.0
+offset_top = 85.0
+offset_right = 142.0
+offset_bottom = 170.0
+grow_horizontal = 2
+theme = ExtResource("3_3wnnb")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3wnnb")
+text = "BUTTON_SPEED"
+icon = ExtResource("2_2kp0l")
+alignment = 0
+autowrap_mode = 1
+expand_icon = true
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect3" type="ColorRect" parent="CanvasLayer/PlusSpeed"]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = -0.05882353
+offset_left = 350.0
+offset_right = 444.0
+offset_bottom = 89.0
+color = Color(0.416862, 0.19219956, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Price" type="Label" parent="CanvasLayer/PlusSpeed"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.1314286
+anchor_top = 0.48235297
+anchor_right = 1.1314286
+anchor_bottom = 0.48235297
+offset_left = -59.0
+offset_top = -13.0
+offset_bottom = 13.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("3_3wnnb")
+text = "30"
+horizontal_alignment = 2
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Shards" type="TextureRect" parent="CanvasLayer/PlusSpeed"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.2446282
+anchor_top = 0.48235294
+anchor_right = 1.2446282
+anchor_bottom = 0.48235294
+offset_left = -40.0
+offset_top = -36.0
+offset_bottom = 36.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("2_wypqc")
+metadata/_edit_use_anchors_ = true
+
+[node name="Heal" type="Button" parent="CanvasLayer"]
+custom_minimum_size = Vector2(350, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -208.0
+offset_top = 206.0
+offset_right = 142.0
+offset_bottom = 295.0
+grow_horizontal = 2
+theme = ExtResource("3_3wnnb")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_yt5dg")
+text = "BUTTON_HEAL"
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect3" type="ColorRect" parent="CanvasLayer/Heal"]
+z_index = -1
+layout_mode = 0
+offset_left = 350.0
+offset_right = 444.0
+offset_bottom = 89.0
+color = Color(0.416862, 0.19219956, 0, 1)
+
+[node name="Price" type="Label" parent="CanvasLayer/Heal"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.1228571
+anchor_top = 0.46067417
+anchor_right = 1.1342857
+anchor_bottom = 0.46067417
+offset_left = -40.0
+offset_top = -13.0
+offset_bottom = 13.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "10"
+horizontal_alignment = 2
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Shards" type="TextureRect" parent="CanvasLayer/Heal"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.2468647
+anchor_top = 0.47191012
+anchor_right = 1.2468647
+anchor_bottom = 0.47191012
+offset_left = -40.0
+offset_top = -36.0
+offset_bottom = 36.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("2_wypqc")
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Heal"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.48857144
+anchor_right = -0.48857144
+offset_left = 183.0
+offset_top = 32.0
+offset_right = 209.0
+offset_bottom = 58.0
+color = Color(0.996078, 0.85098, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="SaferPath" type="Button" parent="CanvasLayer"]
+custom_minimum_size = Vector2(350, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -208.0
+offset_top = 336.0
+offset_right = 142.0
+offset_bottom = 425.0
+grow_horizontal = 2
+theme = ExtResource("3_3wnnb")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_yt5dg")
+text = "Safer path"
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect3" type="ColorRect" parent="CanvasLayer/SaferPath"]
+z_index = -1
+layout_mode = 0
+offset_left = 350.0
+offset_right = 444.0
+offset_bottom = 89.0
+color = Color(0.416862, 0.19219956, 0, 1)
+
+[node name="Price" type="Label" parent="CanvasLayer/SaferPath"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.1228571
+anchor_top = 0.46067417
+anchor_right = 1.1342857
+anchor_bottom = 0.46067417
+offset_left = -40.0
+offset_top = -13.0
+offset_bottom = 13.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "50"
+horizontal_alignment = 2
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Shards" type="TextureRect" parent="CanvasLayer/SaferPath"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.2468647
+anchor_top = 0.47191012
+anchor_right = 1.2468647
+anchor_bottom = 0.47191012
+offset_left = -40.0
+offset_top = -36.0
+offset_bottom = 36.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("2_wypqc")
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/SaferPath"]
+position = Vector2(29.999998, 47)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("6_3wnnb")
+hframes = 4
+vframes = 3
+frame = 9
+
+[node name="Exit" type="Button" parent="CanvasLayer"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -166.0
+offset_top = -201.0
+offset_right = 194.0
+offset_bottom = -147.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("3_3wnnb")
+text = "BUTTON_LEAVE_NOW"
+metadata/_edit_use_anchors_ = true
+
+[node name="TimeRemaining" type="Label" parent="CanvasLayer"]
+visible = false
+anchors_preset = -1
+anchor_left = 0.4809028
+anchor_top = 1.0
+anchor_right = 0.5407986
+anchor_bottom = 1.0
+offset_left = -288.0
+offset_top = -203.0
+offset_right = -208.0
+offset_bottom = -145.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 40
+text = "20"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="PlayerShards" type="Label" parent="CanvasLayer"]
+visible = false
+offset_left = 1013.0
+offset_top = 176.0
+offset_right = 1069.0
+offset_bottom = 236.0
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/PlayerShards"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = -9.0
+offset_right = 95.0
+offset_bottom = 72.0
+texture = ExtResource("2_wypqc")
+metadata/_edit_use_anchors_ = true
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 20.0
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_v75u5")
+}
+
+[node name="StartDelay" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="pressed" from="CanvasLayer/PlusSpeed" to="." method="_on_plus_speed_pressed"]
+[connection signal="pressed" from="CanvasLayer/Heal" to="." method="_on_heal_pressed"]
+[connection signal="pressed" from="CanvasLayer/SaferPath" to="." method="_on_safer_path_pressed"]
+[connection signal="pressed" from="CanvasLayer/Exit" to="." method="_on_exit_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="StartDelay" to="." method="_on_start_delay_timeout"]

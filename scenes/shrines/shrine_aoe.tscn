@@ -1,0 +1,203 @@
+[gd_scene load_steps=14 format=3 uid="uid://cbs7jeg6w573d"]
+
+[ext_resource type="Script" uid="uid://dhlx2ifa7oqys" path="res://scenes/shrines/shrine_aoe.gd" id="1_un7nv"]
+[ext_resource type="Texture2D" uid="uid://4eu2n7mbg5ho" path="res://assets/aoe.png" id="1_uwosh"]
+[ext_resource type="Texture2D" uid="uid://0312fglejx21" path="res://assets/light.jpg" id="3_jeo1j"]
+[ext_resource type="Texture2D" uid="uid://ccj4egtftosfo" path="res://assets/shrines/shrine_aoe.png" id="3_xq5ag"]
+[ext_resource type="Texture2D" uid="uid://nv2qbutwt1a3" path="res://assets/shrines/shrine_aoe_orb.png" id="4_yw31y"]
+[ext_resource type="PackedScene" uid="uid://mhbxbf64oayq" path="res://scenes/effects/spawn.tscn" id="5_xe2xs"]
+
+[sub_resource type="Animation" id="Animation_lirbi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AOE:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AOE/Sprite2D:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_fcfld"]
+resource_name = "aoe_despawn"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AOE:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(10, 10), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AOE/Sprite2D:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_nehwj"]
+resource_name = "aoe_spread"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AOE:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(10, 10)]
+}
+
+[sub_resource type="Animation" id="Animation_54awd"]
+resource_name = "spawn"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(2.5, 2.5), Vector2(2, 2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.785398, 0.785398, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kculb"]
+_data = {
+&"RESET": SubResource("Animation_lirbi"),
+&"aoe_despawn": SubResource("Animation_fcfld"),
+&"aoe_spread": SubResource("Animation_nehwj"),
+&"spawn": SubResource("Animation_54awd")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7jhpx"]
+size = Vector2(48, 34)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6xdnj"]
+blend_mode = 1
+
+[node name="ShrineAOE" type="Area2D"]
+z_index = -1
+script = ExtResource("1_un7nv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_kculb")
+}
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 4.0
+one_shot = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("3_xq5ag")
+
+[node name="Orb" type="Sprite2D" parent="."]
+position = Vector2(0, -9)
+texture = ExtResource("4_yw31y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_7jhpx")
+
+[node name="SpawnParticles" parent="." instance=ExtResource("5_xe2xs")]
+position = Vector2(0, 11)
+
+[node name="AOE" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="AOE"]
+polygon = PackedVector2Array(-4, -16, 4, -16, 12, -11, 16, -4, 16, 4, 12, 11, 4, 16, -4, 16, -12, 11, -16, 4, -16, -4, -12, -11)
+
+[node name="Sprite2D" type="Sprite2D" parent="AOE"]
+material = SubResource("CanvasItemMaterial_6xdnj")
+position = Vector2(-1.37091e-06, 4.76837e-07)
+texture = ExtResource("1_uwosh")
+
+[node name="PointLight2D" type="PointLight2D" parent="AOE/Sprite2D"]
+position = Vector2(0, -8)
+texture = ExtResource("3_jeo1j")
+texture_scale = 0.1
+
+[node name="ShardValue" type="Label" parent="."]
+visible = false
+offset_left = -11.0
+offset_top = 3.000001
+offset_right = 23.0
+offset_bottom = 19.0
+scale = Vector2(0.7, 0.7)
+theme_override_colors/font_color = Color(0.34968942, 0.3496893, 0.3496893, 1)
+text = "20"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

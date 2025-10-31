@@ -1,0 +1,63 @@
+[gd_scene load_steps=8 format=3 uid="uid://biaqx6lsaodhp"]
+
+[ext_resource type="Texture2D" uid="uid://ck8jki4au8vrk" path="res://assets/crab1.png" id="1_83q5x"]
+[ext_resource type="Script" uid="uid://doblnre6umf5i" path="res://scenes/crab.gd" id="1_rftv6"]
+[ext_resource type="Texture2D" uid="uid://b1ht10pyuex8t" path="res://assets/crab2.png" id="2_rftv6"]
+[ext_resource type="Texture2D" uid="uid://bj5r8rvbw4pu8" path="res://assets/crab3.png" id="3_hj1h3"]
+[ext_resource type="Texture2D" uid="uid://xor82fx24m1n" path="res://assets/crab4.png" id="4_ljolo"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gmyah"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_83q5x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rftv6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hj1h3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ljolo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hj1h3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rftv6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 18.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_83q5x"]
+size = Vector2(30, 32)
+
+[node name="Crab" type="Area2D"]
+script = ExtResource("1_rftv6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+rotation = 1.5707964
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_gmyah")
+autoplay = "default"
+frame = 1
+frame_progress = 0.6396086
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_83q5x")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="Lifespan" type="Timer" parent="."]
+wait_time = 10.0
+autostart = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Lifespan" to="." method="_on_lifespan_timeout"]

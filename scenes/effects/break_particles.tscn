@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3 uid="uid://cgtc8g4p11m0c"]
+
+[sub_resource type="Gradient" id="Gradient_gqd3d"]
+offsets = PackedFloat32Array(0, 0.2540193, 0.4807074, 0.77813506, 1)
+colors = PackedColorArray(0.91332245, 0.76547074, 3.85046e-07, 1, 0.78624517, 0.48198748, 0, 1, 0.63670295, 0.0330095, 4.813075e-08, 1, 1.347661e-06, 0.71736234, 0.98965293, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_yue2o"]
+gradient = SubResource("Gradient_gqd3d")
+
+[sub_resource type="Curve" id="Curve_kdo32"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5427729, 0.9307798), 0.0, 0.0, 0, 0, Vector2(0.8023598, 0.42390937), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_hm4oo"]
+curve = SubResource("Curve_kdo32")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yhylo"]
+particle_flag_disable_z = true
+initial_velocity_min = -200.0
+initial_velocity_max = 200.0
+gravity = Vector3(0, 0, 0)
+damping_max = 50.000004
+scale_min = 3.0
+scale_max = 5.0
+color_ramp = SubResource("GradientTexture1D_yue2o")
+emission_curve = SubResource("CurveTexture_hm4oo")
+
+[node name="BreakParticles" type="GPUParticles2D"]
+emitting = false
+amount = 12
+one_shot = true
+explosiveness = 1.0
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_yhylo")

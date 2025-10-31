@@ -1,0 +1,202 @@
+[gd_scene load_steps=13 format=3 uid="uid://b68siefmxqsyg"]
+
+[ext_resource type="Script" uid="uid://bnd6wc31fihdn" path="res://scenes/ui/pre_game.gd" id="1_gyt8b"]
+[ext_resource type="Texture2D" uid="uid://0312fglejx21" path="res://assets/light.jpg" id="2_emq2g"]
+[ext_resource type="Theme" uid="uid://ckacftjg5mkx7" path="res://assets/themes/menu_button.tres" id="3_tseya"]
+[ext_resource type="Texture2D" uid="uid://c31np8wjgsw27" path="res://assets/ui/stage_plus.png" id="4_bajtj"]
+[ext_resource type="Texture2D" uid="uid://cvj41x66j03at" path="res://assets/ui/stage_minus.png" id="5_8qgd5"]
+[ext_resource type="Theme" uid="uid://bgnbmedfdbjs1" path="res://assets/themes/text_bigtres.tres" id="6_j0q03"]
+[ext_resource type="FontFile" uid="uid://b3m0mx8j6no8e" path="res://assets/public_pixel/PublicPixel.ttf" id="7_rtfg6"]
+[ext_resource type="Texture2D" uid="uid://bux0kad0x254b" path="res://assets/ancient_fire.png" id="8_agq2d"]
+
+[sub_resource type="Animation" id="Animation_1ad5l"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1144, -52)]
+}
+
+[sub_resource type="Animation" id="Animation_r0uut"]
+resource_name = "startup"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1144, -52), Vector2(738, -52)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jwmnc"]
+_data = {
+&"RESET": SubResource("Animation_1ad5l"),
+&"startup": SubResource("Animation_r0uut")
+}
+
+[sub_resource type="Theme" id="Theme_acrh1"]
+Label/colors/font_color = Color(1, 0.478431, 0.0313726, 1)
+Label/font_sizes/font_size = 60
+Label/fonts/font = ExtResource("7_rtfg6")
+
+[node name="PreGame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gyt8b")
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -852.0
+offset_top = -840.0
+offset_right = 757.0
+offset_bottom = 993.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 1144.0
+offset_top = -52.0
+offset_right = 2156.0
+offset_bottom = 909.0
+rotation = -0.177083
+color = Color(0.057003506, 0.057003506, 0.057003498, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="ColorRect"]
+position = Vector2(210.68246, 241.89642)
+rotation = 0.17708302
+scale = Vector2(1.4555601, 1.5888901)
+color = Color(0.635294, 0.537255, 0, 1)
+energy = 2.0
+texture = ExtResource("2_emq2g")
+texture_scale = 1.5
+
+[node name="Play" type="Button" parent="ColorRect"]
+layout_mode = 0
+offset_left = 36.2079
+offset_top = 149.71968
+offset_right = 235.45857
+offset_bottom = 206.7197
+rotation = 0.176278
+scale = Vector2(2, 2)
+theme = ExtResource("3_tseya")
+theme_override_font_sizes/font_size = 48
+text = "BUTTON_PLAY"
+
+[node name="Return" type="Button" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.042262804
+anchor_top = 0.3420127
+anchor_right = 0.39035305
+anchor_bottom = 0.42534605
+offset_right = 8.0
+offset_bottom = 8.0
+rotation = 0.17453292
+theme = ExtResource("3_tseya")
+text = "BUTTON_BACK"
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_jwmnc")
+}
+
+[node name="StagePlus" type="Button" parent="."]
+layout_mode = 0
+offset_left = 583.0
+offset_top = 92.0
+offset_right = 623.0
+offset_bottom = 132.0
+scale = Vector2(2, 2)
+icon = ExtResource("4_bajtj")
+
+[node name="StageMinus" type="Button" parent="."]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 87.0
+offset_right = 123.0
+offset_bottom = 127.0
+scale = Vector2(2, 2)
+icon = ExtResource("5_8qgd5")
+
+[node name="StageLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 244.0
+offset_top = 28.0
+offset_right = 744.0
+offset_bottom = 131.0
+scale = Vector2(0.5, 0.5)
+theme = ExtResource("6_j0q03")
+text = "LABEL_STAGE"
+
+[node name="StageCount" type="Label" parent="."]
+layout_mode = 0
+offset_left = 162.0
+offset_top = 91.0
+offset_right = 575.0
+offset_bottom = 191.0
+theme = ExtResource("6_j0q03")
+text = "1"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 243.0
+offset_top = 318.0
+offset_right = 1543.0
+offset_bottom = 421.0
+scale = Vector2(0.4, 0.4)
+theme = ExtResource("6_j0q03")
+text = "LABEL_ANCIENT_FIRE"
+
+[node name="Highscore" type="Label" parent="."]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 378.0
+offset_right = 689.0
+offset_bottom = 441.0
+theme = SubResource("Theme_acrh1")
+text = "0"
+horizontal_alignment = 2
+
+[node name="Fire" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 692.0
+offset_top = 365.0
+offset_right = 777.0
+offset_bottom = 450.0
+texture = ExtResource("8_agq2d")
+expand_mode = 1
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(361, 134)
+rotation = 0.015687749
+scale = Vector2(1.4555601, 1.5888901)
+energy = 2.0
+texture = ExtResource("2_emq2g")
+texture_scale = 1.5
+
+[connection signal="pressed" from="ColorRect/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="ColorRect/Return" to="." method="_on_return_pressed"]
+[connection signal="pressed" from="StagePlus" to="." method="_on_stage_plus_pressed"]
+[connection signal="pressed" from="StageMinus" to="." method="_on_stage_minus_pressed"]

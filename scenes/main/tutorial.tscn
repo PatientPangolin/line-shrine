@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3 uid="uid://dajv0yyh12num"]
+
+[ext_resource type="Theme" uid="uid://ckacftjg5mkx7" path="res://assets/themes/menu_button.tres" id="7_yxtpk"]
+
+[node name="Tutorial" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -4
+offset_left = -833.0
+offset_top = -850.0
+offset_right = 3008.0
+offset_bottom = 3017.0
+color = Color(0, 0, 0, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Exit" type="Button" parent="CanvasLayer"]
+offset_left = 11.0
+offset_top = 6.0
+offset_right = 305.0
+offset_bottom = 50.0
+theme = ExtResource("7_yxtpk")
+text = "Return to menu"
+
+[connection signal="pressed" from="CanvasLayer/Exit" to="." method="_on_exit_pressed"]

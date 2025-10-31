@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://cf1yfvqljd2qp"]
+
+[ext_resource type="Texture2D" uid="uid://jol3huk0xkvt" path="res://assets/chest.png" id="1_oii8l"]
+[ext_resource type="Script" uid="uid://bf57gtl8fau6k" path="res://scenes/chest.gd" id="1_sy5e1"]
+[ext_resource type="Texture2D" uid="uid://0312fglejx21" path="res://assets/light.jpg" id="3_gqd3d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oii8l"]
+size = Vector2(30, 23)
+
+[node name="Chest" type="Area2D" groups=["chest"]]
+scale = Vector2(2, 2)
+script = ExtResource("1_sy5e1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_oii8l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_oii8l")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(0.92674434, 0.8285624, 2.3102762e-06, 1)
+texture = ExtResource("3_gqd3d")
+texture_scale = 0.2
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

@@ -1,0 +1,599 @@
+[gd_scene load_steps=16 format=3 uid="uid://c8y6yodn854gd"]
+
+[ext_resource type="Script" uid="uid://ca52hrnc4snwd" path="res://scenes/main/ui.gd" id="1_omiv8"]
+[ext_resource type="PackedScene" uid="uid://cq54p4b1c88xc" path="res://scenes/main/minimap.tscn" id="2_guun5"]
+[ext_resource type="Texture2D" uid="uid://d1b6djqvg8djr" path="res://assets/ancient_shard.png" id="2_k6q5a"]
+[ext_resource type="Texture2D" uid="uid://2xufqoyeurii" path="res://assets/stone.png" id="3_7lprq"]
+[ext_resource type="Texture2D" uid="uid://0312fglejx21" path="res://assets/light.jpg" id="3_odh16"]
+[ext_resource type="FontFile" uid="uid://b3m0mx8j6no8e" path="res://assets/public_pixel/PublicPixel.ttf" id="3_usndl"]
+[ext_resource type="Theme" uid="uid://bgnbmedfdbjs1" path="res://assets/themes/text_bigtres.tres" id="4_menro"]
+[ext_resource type="Texture2D" uid="uid://bux0kad0x254b" path="res://assets/ancient_fire.png" id="5_5p34b"]
+[ext_resource type="Theme" uid="uid://ckacftjg5mkx7" path="res://assets/themes/menu_button.tres" id="5_c1ub5"]
+[ext_resource type="Texture2D" uid="uid://dy4x5xlhlseof" path="res://assets/ui/background.png" id="7_vumpg"]
+
+[sub_resource type="Animation" id="Animation_5266e"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Control:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(556, 480)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/ShardsTexture:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/Stone:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CanvasLayer/TaggedCount:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/TaggedCount2:self_modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CanvasLayer/Control/Health1:self_modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CanvasLayer/Control/BG:color")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.803922, 0.494118, 0, 0.529412)]
+}
+
+[sub_resource type="Animation" id="Animation_bws75"]
+resource_name = "all_tagged"
+length = 0.6
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TaggedCount:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.470588, 0, 0.580392, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/TaggedCount2:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.470588, 0, 0.580392, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_odh16"]
+resource_name = "fragile"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Control/Health1:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(3.657937e-06, 0.57766694, 0.46661454, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Control/BG:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.2016, 0.42, 0.2562, 0.5294118)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/Control:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.26, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(556, 480), Vector2(550, 475), Vector2(556, 480)]
+}
+
+[sub_resource type="Animation" id="Animation_8jbh3"]
+resource_name = "shake"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Control:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(556, -30), Vector2(546, 6), Vector2(543, 4), Vector2(532, -3), Vector2(556, -30)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/ShardsTexture:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.218166, 0.218166, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/Stone:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, -9), Vector2(22, -14), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3apou"]
+_data = {
+&"RESET": SubResource("Animation_5266e"),
+&"all_tagged": SubResource("Animation_bws75"),
+&"fragile": SubResource("Animation_odh16"),
+&"shake": SubResource("Animation_8jbh3")
+}
+
+[node name="UI" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_omiv8")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Minimap" parent="CanvasLayer" instance=ExtResource("2_guun5")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_right = 0.0
+offset_top = -191.0
+offset_right = 0.0
+offset_bottom = -191.0
+grow_horizontal = 1
+grow_vertical = 0
+scale = Vector2(0.7, 0.7)
+metadata/_edit_use_anchors_ = true
+
+[node name="PointLight2D" type="PointLight2D" parent="CanvasLayer/Minimap"]
+position = Vector2(178.57141, 108.57147)
+scale = Vector2(1.96, 1.8158729)
+range_layer_min = 1
+range_layer_max = 1
+texture = ExtResource("3_odh16")
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 480.0
+offset_right = 20.0
+offset_bottom = 520.0005
+grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="BG" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = -121.0
+offset_top = 68.0
+offset_right = 180.0
+offset_bottom = 121.0
+color = Color(0.803922, 0.494118, 0, 0.529412)
+
+[node name="Health1" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = -114.0
+offset_top = 75.0
+offset_right = -74.0
+offset_bottom = 115.0
+color = Color(1, 0.901961, 0, 1)
+
+[node name="Health2" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = -63.0
+offset_top = 75.0
+offset_right = -23.0
+offset_bottom = 115.0
+color = Color(1, 0.901961, 0, 1)
+
+[node name="Health3" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = -13.0
+offset_top = 75.0
+offset_right = 27.0
+offset_bottom = 115.0
+color = Color(1, 0.901961, 0, 1)
+
+[node name="Health4" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 75.0
+offset_right = 77.0
+offset_bottom = 115.0
+color = Color(1, 0.901961, 0, 1)
+
+[node name="Health5" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 75.0
+offset_right = 126.0
+offset_bottom = 115.0
+color = Color(1, 0.901961, 0, 1)
+
+[node name="Health6" type="ColorRect" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = 133.0
+offset_top = 75.0
+offset_right = 173.0
+offset_bottom = 115.0
+color = Color(1, 0.901961, 0, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="CanvasLayer/Control"]
+position = Vector2(24.499992, 96)
+scale = Vector2(1.96, 1)
+color = Color(1, 0.7284406, 0.48662335, 1)
+range_layer_min = 1
+range_layer_max = 1
+texture = ExtResource("3_odh16")
+
+[node name="Shards" type="Label" parent="CanvasLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 296.0
+offset_top = -187.0
+offset_right = 440.0
+offset_bottom = -155.0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("3_usndl")
+theme_override_font_sizes/font_size = 32
+text = "0"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ShardsTexture" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 235.0
+offset_top = -229.0
+offset_right = 295.0
+offset_bottom = -109.0
+grow_vertical = 0
+texture = ExtResource("2_k6q5a")
+metadata/_edit_use_anchors_ = true
+
+[node name="FireTexture" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 236.0
+offset_top = -93.0
+offset_right = 296.0
+offset_bottom = -33.0
+grow_vertical = 0
+texture = ExtResource("5_5p34b")
+metadata/_edit_use_anchors_ = true
+
+[node name="PointLight2D" type="PointLight2D" parent="CanvasLayer/FireTexture"]
+position = Vector2(18.999992, -16)
+scale = Vector2(1.96, 1)
+color = Color(1, 0.7284406, 0.48662335, 1)
+range_layer_min = 1
+range_layer_max = 1
+texture = ExtResource("3_odh16")
+
+[node name="FireCount" type="Label" parent="CanvasLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 296.0
+offset_top = -77.0
+offset_right = 464.0
+offset_bottom = -45.0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("3_usndl")
+theme_override_font_sizes/font_size = 32
+text = "0"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Stone" type="TextureRect" parent="CanvasLayer"]
+visible = false
+offset_right = 249.0
+offset_bottom = 119.0
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("3_7lprq")
+
+[node name="EscapeMenu" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="CanvasLayer/EscapeMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -1.825
+anchor_top = -1.2
+anchor_right = -1.825
+anchor_bottom = -1.2
+offset_left = -106.0
+offset_top = -59.0
+offset_right = 294.0
+offset_bottom = 149.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_vumpg")
+
+[node name="Return" type="Button" parent="CanvasLayer/EscapeMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -2.075
+anchor_top = -1.9375
+anchor_right = 2.8
+anchor_bottom = -1.6125
+offset_left = -64.5
+offset_top = -15.5
+offset_right = 64.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_c1ub5")
+text = "BUTTON_RETURN"
+metadata/_edit_use_anchors_ = true
+
+[node name="Quit" type="Button" parent="CanvasLayer/EscapeMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3625
+anchor_top = 1.5625
+anchor_right = 0.3625
+anchor_bottom = 1.8875
+offset_left = -64.5
+offset_top = -15.5
+offset_right = 64.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_c1ub5")
+text = "BUTTON_QUIT"
+metadata/_edit_use_anchors_ = true
+
+[node name="DeathMenu" type="Control" parent="CanvasLayer"]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background2" type="ColorRect" parent="CanvasLayer/DeathMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -28.675
+anchor_top = -19.325
+anchor_right = 32.475
+anchor_bottom = 24.725
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.831373, 0.490196, 0, 0.580392)
+metadata/_edit_use_anchors_ = true
+
+[node name="Background" type="TextureRect" parent="CanvasLayer/DeathMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -195.0
+offset_right = 200.0
+offset_bottom = 195.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_vumpg")
+metadata/_edit_use_anchors_ = true
+
+[node name="Quit" type="Button" parent="CanvasLayer/DeathMenu"]
+process_mode = 3
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -2.4125
+anchor_top = 3.25
+anchor_right = 3.4125
+anchor_bottom = 4.125
+offset_left = -64.5
+offset_top = -18.0
+offset_right = 64.5
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_c1ub5")
+text = "BUTTON_QUIT"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/DeathMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -13.4
+anchor_top = -7.25
+anchor_right = -13.4
+anchor_bottom = -7.25
+offset_left = 381.0
+offset_top = 146.0
+offset_right = 741.0
+offset_bottom = 186.0
+grow_horizontal = 2
+theme = ExtResource("5_c1ub5")
+text = "LABEL_DEATH"
+metadata/_edit_use_anchors_ = true
+
+[node name="AncientFire" type="TextureRect" parent="CanvasLayer"]
+z_index = -1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -317.0
+offset_top = -145.0
+offset_right = -201.0
+offset_bottom = -29.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("5_5p34b")
+metadata/_edit_use_anchors_ = true
+
+[node name="TaggedCount" type="Label" parent="CanvasLayer"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -353.0
+offset_top = -158.0
+offset_right = -153.0
+offset_bottom = -18.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("4_menro")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="TaggedCount2" type="Label" parent="CanvasLayer"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -155.0
+offset_top = -87.0
+offset_right = 195.0
+offset_bottom = 53.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+theme = ExtResource("4_menro")
+text = "/0"
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_3apou")
+}
+
+[node name="HealthbarAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_3apou")
+}
+
+[connection signal="pressed" from="CanvasLayer/EscapeMenu/Return" to="." method="_on_return_pressed"]
+[connection signal="pressed" from="CanvasLayer/EscapeMenu/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="CanvasLayer/DeathMenu/Quit" to="." method="_on_quit_pressed"]

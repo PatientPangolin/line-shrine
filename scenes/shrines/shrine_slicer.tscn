@@ -1,0 +1,137 @@
+[gd_scene load_steps=13 format=3 uid="uid://cenjn2o88fjp0"]
+
+[ext_resource type="Texture2D" uid="uid://cnxyjqh3k4sdv" path="res://assets/shrines/shrine_slicer.png" id="1_1sk3i"]
+[ext_resource type="Script" uid="uid://cxlw1qip6gfbw" path="res://scenes/shrines/shrine_slicer.gd" id="1_knqff"]
+[ext_resource type="Texture2D" uid="uid://3ec1gcygump6" path="res://assets/shrines/shrine_slicer_blades.png" id="2_xitau"]
+[ext_resource type="Texture2D" uid="uid://cpujcdhdss7c0" path="res://assets/shrines/slicer_gear.png" id="3_6s2x0"]
+[ext_resource type="PackedScene" uid="uid://mhbxbf64oayq" path="res://scenes/effects/spawn.tscn" id="5_4xxjp"]
+[ext_resource type="Texture2D" uid="uid://dijlimpgqkm7o" path="res://assets/shrines/shrine_slicer_button.png" id="6_wqdf7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jfw54"]
+size = Vector2(177.596, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_66crb"]
+size = Vector2(48, 42.75)
+
+[sub_resource type="Animation" id="Animation_ldeyd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Blade:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Gear:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_k81h8"]
+resource_name = "rotate"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Blade:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.01, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Gear:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ed8ue"]
+_data = {
+&"RESET": SubResource("Animation_ldeyd"),
+&"rotate": SubResource("Animation_k81h8")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7vxtv"]
+size = Vector2(64, 64)
+
+[node name="ShrineSlicer" type="Area2D"]
+z_index = -1
+script = ExtResource("1_knqff")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 5)
+scale = Vector2(2, 2)
+texture = ExtResource("1_1sk3i")
+
+[node name="Gear" type="Sprite2D" parent="."]
+position = Vector2(-0.999996, 37)
+scale = Vector2(2.0625, 2.0625)
+texture = ExtResource("3_6s2x0")
+
+[node name="Blade" type="Area2D" parent="."]
+position = Vector2(0, -12)
+scale = Vector2(1.5, 1.5)
+skew = 0.0565654
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blade"]
+position = Vector2(1.22995, 1.43051e-06)
+shape = SubResource("RectangleShape2D_jfw54")
+
+[node name="Sprite2D" type="Sprite2D" parent="Blade"]
+position = Vector2(1, 1)
+scale = Vector2(2, 2)
+texture = ExtResource("2_xitau")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 27.25)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_66crb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ed8ue")
+}
+speed_scale = 2.0
+
+[node name="SpawnParticles" parent="." instance=ExtResource("5_4xxjp")]
+
+[node name="Button" type="Area2D" parent="."]
+z_index = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="Button"]
+scale = Vector2(2, 2)
+texture = ExtResource("6_wqdf7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Button"]
+shape = SubResource("RectangleShape2D_7vxtv")
+
+[node name="Line2D" type="Line2D" parent="."]
+z_index = -2
+default_color = Color(1, 0.08235294, 0, 1)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_entered" from="Button" to="." method="_on_button_area_entered"]

@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://cq54p4b1c88xc"]
+
+[ext_resource type="Script" uid="uid://ca40470ixxaml" path="res://scenes/main/scripts/minimap.gd" id="1_6u847"]
+[ext_resource type="Texture2D" uid="uid://c8arir3pcsrn8" path="res://assets/minimap_tilemap.png" id="2_6kk8u"]
+[ext_resource type="Texture2D" uid="uid://cjhv8ewq4i2mj" path="res://assets/ui/tilemap_border.png" id="3_jipfd"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yibgm"]
+texture = ExtResource("2_6kk8u")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_tr56y"]
+tile_size = Vector2i(8, 8)
+sources/1 = SubResource("TileSetAtlasSource_yibgm")
+
+[node name="Minimap" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1024.0
+offset_bottom = -520.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6u847")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -42.0
+offset_top = -42.0
+offset_right = 1153.0
+offset_bottom = 701.0
+
+[node name="TileMap" type="TileMap" parent="."]
+position = Vector2(43, -28)
+scale = Vector2(4, 4)
+tile_set = SubResource("TileSet_tr56y")
+rendering_quadrant_size = 8
+format = 2
+layer_0/tile_data = PackedInt32Array(0, 65537, 0, 1, 65537, 0, 2, 65537, 0, 3, 65537, 0, 65539, 65537, 0, 65538, 65537, 0, 65537, 65537, 0, 65536, 65537, 0, 131072, 65537, 0, 131073, 65537, 0, 131074, 65537, 0, 131075, 65537, 0, 196611, 65537, 0, 196610, 65537, 0, 196609, 65537, 0, 196608, 65537, 0, 4, 65537, 0, 5, 65537, 0, 7, 65537, 0, 6, 65537, 0, 65543, 65537, 0, 131079, 65537, 0, 196615, 65537, 0, 262151, 65537, 0, 327687, 65537, 0, 393223, 65537, 0, 458759, 65537, 0, 458758, 65537, 0, 458757, 65537, 0, 458756, 65537, 0, 458755, 65537, 0, 458754, 65537, 0, 458753, 65537, 0, 458752, 65537, 0, 393216, 65537, 0, 327680, 65537, 0, 262144, 65537, 0, 262145, 65537, 0, 327681, 65537, 0, 393217, 65537, 0, 327682, 65537, 0, 262146, 65537, 0, 393218, 65537, 0, 393219, 65537, 0, 327683, 65537, 0, 262147, 65537, 0, 131076, 65537, 0, 65540, 65537, 0, 196612, 65537, 0, 262148, 65537, 0, 327684, 65537, 0, 393220, 65537, 0, 393221, 65537, 0, 327685, 65537, 0, 262149, 65537, 0, 196613, 65537, 0, 65541, 65537, 0, 65542, 65537, 0, 131078, 65537, 0, 196614, 65537, 0, 262150, 65537, 0, 327686, 65537, 0, 131077, 65537, 0, 393222, 65537, 0)
+
+[node name="Border" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -61.0
+offset_right = 333.0
+offset_bottom = 262.0
+texture = ExtResource("3_jipfd")

@@ -1,0 +1,256 @@
+[gd_scene load_steps=23 format=3 uid="uid://cvu0n7v54t8mt"]
+
+[ext_resource type="PackedScene" uid="uid://6igqcxtwjr8u" path="res://scenes/main/player.tscn" id="1_1est6"]
+[ext_resource type="Script" uid="uid://b316hcklqcfgf" path="res://scenes/main/game.gd" id="1_jm75c"]
+[ext_resource type="Texture2D" uid="uid://0312fglejx21" path="res://assets/light.jpg" id="2_dpquk"]
+[ext_resource type="PackedScene" uid="uid://4i7ys36a5cht" path="res://scenes/main/floor_2.tscn" id="3_5j5yt"]
+[ext_resource type="PackedScene" uid="uid://dvpjbuhwyjweo" path="res://scenes/main/finish.tscn" id="3_juryp"]
+[ext_resource type="Texture2D" uid="uid://c30mxdref412k" path="res://assets/target.png" id="4_32cxm"]
+[ext_resource type="PackedScene" uid="uid://usjrhyprv8e3" path="res://scenes/main/shop.tscn" id="6_6pyu4"]
+[ext_resource type="Texture2D" uid="uid://chcxeuydwrv2p" path="res://assets/border.png" id="9_2rf4s"]
+[ext_resource type="AudioStream" uid="uid://fyy10kgdgfas" path="res://assets/sound/ambient.mp3" id="9_7s0jb"]
+[ext_resource type="AudioStream" uid="uid://dtagsvet3jljg" path="res://assets/sound/level_finished.mp3" id="10_gbirs"]
+[ext_resource type="AudioStream" uid="uid://dcp5nxe28i7h6" path="res://assets/sound/shrine_tagged.mp3" id="11_dnfyp"]
+[ext_resource type="AudioStream" uid="uid://deep566h5yhjp" path="res://assets/sound/rumble.mp3" id="12_mvjsu"]
+[ext_resource type="PackedScene" uid="uid://lowjmv75t7ig" path="res://scenes/environment/candle.tscn" id="13_e6bcd"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_41xb1"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_kb4no"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.16802168, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_no7ip"]
+colors = PackedColorArray(0.898039, 0.47451, 0, 1, 0.867091, 0.655129, 0, 1)
+
+[sub_resource type="Animation" id="Animation_n7rv8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_oy4e4"]
+resource_name = "idle"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6iay0"]
+_data = {
+&"RESET": SubResource("Animation_n7rv8"),
+&"idle": SubResource("Animation_oy4e4")
+}
+
+[sub_resource type="Animation" id="Animation_7051e"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasModulate:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.258824, 0.258824, 0.258824, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_4hcrp"]
+resource_name = "death"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasModulate:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.258824, 0.258824, 0.258824, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qdds7"]
+_data = {
+&"RESET": SubResource("Animation_7051e"),
+&"death": SubResource("Animation_4hcrp")
+}
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_jm75c")
+
+[node name="Entrance" type="ColorRect" parent="."]
+offset_left = 9.0
+offset_top = -109.0
+offset_right = 155.0
+offset_bottom = 59.0
+rotation = 0.785398
+color = Color(1, 0.745098, 0.172549, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="Entrance"]
+position = Vector2(156.34, 101.384)
+scale = Vector2(1, 1.63617)
+color = Color(0.823529, 0.611765, 0.141176, 1)
+texture = ExtResource("2_dpquk")
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -4
+offset_left = -833.0
+offset_top = -850.0
+offset_right = 3008.0
+offset_bottom = 3017.0
+color = Color(0, 0, 0, 1)
+
+[node name="Stage" type="Label" parent="."]
+z_index = -2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 790.0
+offset_top = 656.0
+offset_right = 814.0
+offset_bottom = 682.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(20, 20)
+theme_override_colors/font_color = Color(0.09239999, 0.44, 0.3994467, 0.5529412)
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PointLight2D" type="PointLight2D" parent="Stage"]
+position = Vector2(11.95, 13.3)
+color = Color(0, 0.976471, 0.792157, 1)
+texture = ExtResource("2_dpquk")
+texture_scale = 0.1
+
+[node name="Floor2" parent="." instance=ExtResource("3_5j5yt")]
+
+[node name="Finish" parent="." instance=ExtResource("3_juryp")]
+position = Vector2(1029, 926)
+
+[node name="Line2D" type="Line2D" parent="."]
+z_index = -2
+material = SubResource("CanvasItemMaterial_41xb1")
+points = PackedVector2Array(4, -6)
+width_curve = SubResource("Curve_kb4no")
+default_color = Color(0.72549, 0.960784, 0.956863, 1)
+gradient = SubResource("Gradient_no7ip")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Player" parent="." instance=ExtResource("1_1est6")]
+position = Vector2(35, 36)
+
+[node name="Cursor" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(7.62939e-06, -0.999992)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("4_32cxm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Cursor"]
+libraries = {
+&"": SubResource("AnimationLibrary_6iay0")
+}
+
+[node name="Shop" parent="." instance=ExtResource("6_6pyu4")]
+process_mode = 3
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.258824, 0.258824, 0.258824, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_qdds7")
+}
+
+[node name="Border" type="TextureRect" parent="."]
+offset_left = -133.0
+offset_top = -132.0
+offset_right = 2125.0
+offset_bottom = 2124.0
+texture = ExtResource("9_2rf4s")
+
+[node name="Ambient" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(1000, 943)
+stream = ExtResource("9_7s0jb")
+autoplay = true
+attenuation = 0.329877
+
+[node name="LevelFinished" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_gbirs")
+
+[node name="ShrineTagged" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_dnfyp")
+
+[node name="StartRumble" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_mvjsu")
+volume_db = -10.0
+
+[node name="Candle" parent="." instance=ExtResource("13_e6bcd")]
+position = Vector2(319, 733)
+
+[node name="Candle2" parent="." instance=ExtResource("13_e6bcd")]
+position = Vector2(779, 1342)
+
+[node name="Candle3" parent="." instance=ExtResource("13_e6bcd")]
+position = Vector2(1601, 1020)
+
+[node name="Candle4" parent="." instance=ExtResource("13_e6bcd")]
+position = Vector2(1262, 449)
+
+[node name="Candle5" parent="." instance=ExtResource("13_e6bcd")]
+position = Vector2(191, 1598)
+
+[node name="Candle6" parent="." instance=ExtResource("13_e6bcd")]
+position = Vector2(1390, 1819)
+
+[node name="Candle7" parent="." instance=ExtResource("13_e6bcd")]
+position = Vector2(1679, 313)
+
+[node name="Candle8" parent="." instance=ExtResource("13_e6bcd")]
+position = Vector2(465, 112)
+
+[node name="BreakTimer" type="Timer" parent="."]
+wait_time = 0.1
+autostart = true
+
+[node name="MobSpawner" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[connection signal="finish_reached" from="." to="Player" method="_on_game_finish_reached"]
+[connection signal="hidden" from="." to="." method="_on_hidden"]
+[connection signal="start" from="." to="Finish" method="_on_game_start"]
+[connection signal="start" from="." to="Player" method="_on_game_start"]
+[connection signal="start" from="." to="Shop" method="_on_game_start"]
+[connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
+[connection signal="finish_reached" from="Finish" to="." method="_on_finish_finish_reached"]
+[connection signal="timeout" from="BreakTimer" to="." method="_on_break_timer_timeout"]
+[connection signal="timeout" from="MobSpawner" to="." method="_on_mob_spawner_timeout"]

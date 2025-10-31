@@ -1,0 +1,11 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://bgnbmedfdbjs1"]
+
+[ext_resource type="FontFile" uid="uid://b3m0mx8j6no8e" path="res://assets/public_pixel/PublicPixel.ttf" id="1_jhgn6"]
+
+[resource]
+Label/colors/font_color = Color(1, 0.827451, 0, 1)
+Label/colors/font_outline_color = Color(1, 1, 1, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0.823529)
+Label/constants/shadow_outline_size = 10
+Label/font_sizes/font_size = 100
+Label/fonts/font = ExtResource("1_jhgn6")

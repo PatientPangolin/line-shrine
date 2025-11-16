@@ -243,13 +243,15 @@ offset_left = 5.0
 offset_top = 621.0
 offset_right = 94.0
 offset_bottom = 647.0
-text = "v. Alpha 1.2"
+text = "v. Beta 1.1"
 
 [node name="LinkButton" type="LinkButton" parent="."]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.051215276
+anchor_top = -0.040123455
 anchor_right = 0.0017361111
+anchor_bottom = -0.040123455
 offset_left = 932.0
 offset_top = 538.0
 offset_right = 1147.0
@@ -261,8 +263,8 @@ metadata/_edit_use_anchors_ = true
 [node name="TextureRect" type="TextureRect" parent="LinkButton"]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.11956522
-anchor_right = 0.11956522
+anchor_left = -0.083333336
+anchor_right = -0.083333336
 offset_left = 64.0
 offset_top = 27.0
 offset_right = 1264.0
@@ -271,6 +273,14 @@ scale = Vector2(0.07, 0.07)
 texture = ExtResource("7_dsa1i")
 expand_mode = 2
 metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="LinkButton"]
+layout_mode = 0
+offset_left = -63.0
+offset_top = 110.0
+offset_right = 257.0
+offset_bottom = 126.0
+text = "pionprojects.itch.io"
 
 [node name="Language" type="OptionButton" parent="."]
 layout_mode = 1

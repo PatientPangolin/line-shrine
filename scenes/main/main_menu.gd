@@ -3,10 +3,7 @@ extends Control
 const LANGUAGES = ["en", "de"]
 
 func _ready():
-	pass
-	# This resets the save files
-	#DirAccess.remove_absolute("user://ancient_fire.save")
-	#DirAccess.remove_absolute("user://ancient_fire_total.save")
+	TranslationServer.set_locale(0)
 
 func _on_play_pressed():
 	get_tree().change_scene_to_file("res://scenes/ui/pre_game.tscn")

@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=16 format=4 uid="uid://ckacftjg5mkx7"]
+[gd_resource type="Theme" format=4 uid="uid://ckacftjg5mkx7"]
 
 [ext_resource type="FontFile" uid="uid://b3m0mx8j6no8e" path="res://assets/public_pixel/PublicPixel.ttf" id="2_f53vw"]
 
@@ -88,6 +88,15 @@ data = PackedByteArray("AAEAAAAPAIAAAwBwRFNJRwAAAAEAAFGcAAAACEdERUYAAQAAAABRpAAA
 font_name = "Pixel Emulator"
 style_name = "Regular"
 msdf_pixel_range = 8
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
 cache/0/16/0/ascent = 16.0
 cache/0/16/0/descent = 4.0
 cache/0/16/0/underline_position = 2.28125
